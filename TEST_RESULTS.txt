@@ -1,0 +1,17 @@
+=== py_compile ===
+
+=== unittest ===
+test_bare_except (test_app.AnalyzeTests.test_bare_except) ... ok
+test_clean_code_has_no_findings (test_app.AnalyzeTests.test_clean_code_has_no_findings) ... ok
+test_eval (test_app.AnalyzeTests.test_eval) ... ok
+test_non_python_language (test_app.AnalyzeTests.test_non_python_language) ... ok
+test_os_system (test_app.AnalyzeTests.test_os_system) ... ok
+test_parameterized_sql_not_flagged_by_sql_rule (test_app.AnalyzeTests.test_parameterized_sql_not_flagged_by_sql_rule) ... ok
+test_secret_assignment (test_app.AnalyzeTests.test_secret_assignment) ... ok
+test_sql_assignment_line_number (test_app.AnalyzeTests.test_sql_assignment_line_number) ... ok
+test_sql_direct_execute (test_app.AnalyzeTests.test_sql_direct_execute) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

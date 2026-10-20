@@ -1,0 +1,30 @@
+MID-SEM IMPLEMENTATION CHECKLIST
+
+PHASE A — Baseline tests first
+1. Make a backup of the working GitHub version, e.g. download the repository ZIP.
+2. Extract this project ZIP into a separate folder on your computer. Do not replace the deployed repository yet.
+3. Open that folder in File Explorer, click the address bar, type powershell, and press Enter.
+4. Run the commands in README.md in order. The test command should show all tests as OK.
+5. Start the app locally and run the manual tests listed below.
+
+PHASE B — Match context to the code
+- Addition example context: Simple arithmetic helper function
+- eval example context: Input parsing utility that processes user-supplied text
+- Parameterized SQL context: Database query using parameterized SQL
+- Bare except context: Error handling for a background task
+Context reminders are keyword-based, so these changes improve relevance but do not add deep context reasoning.
+
+PHASE C — Optional Bandit integration
+- In the provided project, the checkbox `Run Bandit static analysis` is enabled by default.
+- requirements.txt installs Bandit on deployment.
+- The scanner submits source text to Bandit for static analysis; it does not run the user's code.
+- Findings identify their source so the user can distinguish local-regex findings from Bandit findings.
+- If Bandit fails, the app warns and still displays local-rule results.
+
+PHASE D — Only after local tests pass
+1. Copy all project files from this bundle to the GitHub repository root: app.py, analyzer.py, bandit_runner.py, test_app.py, README.md, requirements.txt.
+2. Commit the files. Streamlit Community Cloud must still use app.py as its main file.
+3. Wait for package installation and app restart; verify the top of the app and run a safe code, eval code and default demo.
+4. Keep the current working deployment/ZIP as rollback backup until the new deployed version is confirmed.
+
+Do not claim that a whole project is secure when no patterns match. Do not claim an LLM, automatic fixing, Java analysis or sandbox validation is implemented.
