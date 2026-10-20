@@ -1,13 +1,13 @@
 import re
 import json
-import streamlit as st
 from dataclasses import dataclass, asdict
+from typing import List, Tuple
+import streamlit as st
 
 PROJECT_TITLE = "Context-Aware Intelligent Code Review, Security Analysis and Automated Fix System"
-
 st.set_page_config(page_title="Context-Aware Code Review", page_icon="🔎", layout="wide")
 st.title(PROJECT_TITLE)
-st.caption("Phase 0 proof of concept — rule-based Python checks only. This demonstrates the proposed workflow, not the final research system.")
+st.caption("Prototype with transparent Python pattern checks. Findings require human verification.")
 
 DEFAULT_CODE = """import os
 import sqlite3
@@ -34,84 +34,93 @@ class Finding:
     confidence: str
     status: str = "Needs human verification"
 
-# Intentionally transparent pattern checks. These are not a substitute for a full analyzer.
 RULES = [
     (r"\beval\s*\(", "High", "Dynamic execution", "Use of eval()",
-     "eval() evaluates a string as code and may execute untrusted input.",
-     "Avoid eval; parse the expected data format instead.",
-     "Use a safe parser such as json.loads() when the input is JSON.", "High"),
+     "eval() evaluates a string as Python code; risk depends on input control.",
+     "Avoid eval() for data parsing and validate inputs.",
+     "For JSON input, use json.loads(value) rather than eval(value).", "High"),
     (r"\bexec\s*\(", "High", "Dynamic execution", "Use of exec()",
-     "exec() executes dynamically constructed code.",
-     "Remove dynamic execution or redesign the operation.",
+     "exec() executes dynamically supplied Python code.",
+     "Avoid dynamic code execution where possible.",
      "Implement the required operation explicitly without exec().", "High"),
     (r"\bpickle\.loads?\s*\(", "High", "Unsafe deserialization", "Pickle deserialization",
-     "Unpickling untrusted data can execute arbitrary code.",
-     "Do not unpickle untrusted input.",
-     "Prefer a non-executable format such as JSON for suitable data.", "High"),
-    (r"\bsubprocess\.(?:run|Popen|call)\s*\([^\n]*shell\s*=\s*True", "High", "Command injection", "Shell enabled in subprocess",
-     "shell=True can be dangerous when untrusted input reaches a command string.",
-     "Prefer an argument list and shell=False; validate arguments.",
+     "Loading pickle data from an untrusted source can execute attacker-controlled code.",
+     "Do not deserialize untrusted pickle data.",
+     "Use a non-executable format such as JSON when appropriate.", "High"),
+    (r"\bsubprocess\.(?:run|Popen|call|check_call|check_output)\s*\([^)\n]*\bshell\s*=\s*True",
+     "High", "Command injection", "Shell enabled in subprocess",
+     "shell=True can expose shell interpretation risks, especially if input influences the command.",
+     "Prefer an argument list with shell=False and validate arguments.",
      "Use subprocess.run([program, validated_arg], shell=False, check=True).", "High"),
     (r"\bos\.system\s*\(", "High", "Command injection", "Use of os.system()",
-     "os.system() invokes a shell; concatenated user input may enable command injection.",
+     "os.system() invokes a shell; risk increases when untrusted input is concatenated into the command.",
      "Prefer subprocess.run with an argument list and shell=False.",
      "Use subprocess.run([program, validated_arg], shell=False, check=True).", "High"),
-    (r"\b(?:password|api_key|secret|token)\s*=\s*['\"][^'\"]{5,}['\"]", "High", "Secret handling", "Possible hard-coded secret",
-     "A credential-like variable appears to contain a string literal.",
-     "Load secrets from environment variables or a secret manager; rotate any real exposed credential.",
+    (r"\b(?:password|api_key|secret|token)\s*=\s*['\"][^'\"]{5,}['\"]",
+     "High", "Secret handling", "Possible hard-coded secret",
+     "A credential-like variable appears assigned a string literal; it may be a placeholder.",
+     "Load real secrets from environment variables or a secret manager.",
      "Read the value from os.environ or a secret manager.", "Medium"),
-    (r"\bcursor\.execute\s*\(\s*f['\"]", "High", "SQL injection", "Possible SQL built with an f-string",
-     "An SQL query appears to be constructed with an f-string.",
+    # Detect query f-strings both at execution sites and in variables such as query = f"SELECT ..."
+    (r"""(?is)(?:\b(?:cursor|conn|connection|db)\.execute\s*\(\s*f['"][^'"]*\b(?:select|insert|update|delete|where)\b|(?:\b(?:query|sql|statement)\s*=\s*f['"][^'"]*\b(?:select|insert|update|delete|where)\b)""",
+     "High", "SQL injection", "Possible SQL built with an f-string",
+     "An SQL statement appears to interpolate values into query text. Verify whether input is untrusted.",
      "Use parameterized queries and pass values separately.",
-     "Use cursor.execute('SELECT ... WHERE field = ?', (value,)).", "High"),
+     "Use conn.execute('SELECT ... WHERE field = ?', (value,)).", "High"),
     (r"\b(?:hashlib\.md5|hashlib\.sha1)\s*\(", "Medium", "Cryptography", "Weak hash function",
-     "MD5 and SHA-1 are unsuitable for modern security-sensitive uses.",
-     "Choose an algorithm appropriate to the purpose; use Argon2/bcrypt for passwords.",
-     "Replace with an appropriate modern algorithm.", "Medium"),
+     "MD5 and SHA-1 are unsuitable for many modern security-sensitive uses.",
+     "Choose an algorithm appropriate to the purpose; use Argon2id or bcrypt for password storage.",
+     "Replace with an appropriate modern algorithm for the intended use.", "Medium"),
     (r"\bexcept\s*:", "Low", "Reliability", "Bare except clause",
      "A bare except can hide unexpected failures.",
      "Catch specific exception types.",
-     "Replace with except SpecificException as exc:.", "High"),
-    (r"\bprint\s*\(.*(?:password|token|secret|api_key)", "Medium", "Secret handling", "Possible sensitive data in logs",
-     "A print statement may expose sensitive information.",
-     "Avoid logging secrets; redact sensitive values.",
+     "Use except SpecificException as exc: and handle the error.", "High"),
+    (r"\bprint\s*\([^)\n]*(?:password|token|secret|api_key)",
+     "Medium", "Secret handling", "Possible sensitive data in logs",
+     "A print statement appears to reference a credential-like term.",
+     "Avoid logging secrets and redact sensitive values.",
      "Log a redacted status message instead.", "Medium"),
 ]
+SEVERITY_ORDER = {"High": 0, "Medium": 1, "Low": 2}
 
-def context_guidance(context):
+def context_guidance(context: str) -> List[str]:
     ctx = (context or "").lower()
     notes = []
     if any(k in ctx for k in ["authentication", "login", "password", "credential"]):
-        notes.append("Context prompt: check password storage, session handling, authorization, and rate limiting.")
+        notes.append("Context reminder: review password storage, session handling, authorization, and rate limiting.")
     if any(k in ctx for k in ["database", "sql", "query", "repository"]):
-        notes.append("Context prompt: check parameterized queries, access controls, and least-privilege database access.")
+        notes.append("Context reminder: review parameterized queries, access controls, and least-privilege database access.")
     if any(k in ctx for k in ["api", "endpoint", "request", "web"]):
-        notes.append("Context prompt: check input validation, authorization, and safe error handling.")
+        notes.append("Context reminder: review input validation, authorization, and safe error handling.")
     if not notes:
-        notes.append("Add the change purpose, expected behavior, and affected component to give a reviewer useful context.")
+        notes.append("Add the change purpose, expected behavior, and affected component to guide a human review.")
+    notes.append("These reminders are keyword-based; they are not deep semantic or whole-project context analysis.")
     return notes
 
-def analyze(code, language, context):
+def analyze(code: str, language: str, context: str) -> Tuple[List[Finding], List[str]]:
     findings = []
     notes = context_guidance(context)
     if language != "Python":
-        return findings, notes + ["Java analysis is planned for a later phase; this prototype currently runs Python pattern checks only."]
+        return findings, notes + ["Java analysis is not implemented in this prototype."]
     lines = code.splitlines()
-    for pattern, severity, category, title, explanation, recommendation, fix, confidence in RULES:
+    for rule in RULES:
+        pattern, severity, category, title, explanation, recommendation, fix, confidence = rule
         for match in re.finditer(pattern, code, re.MULTILINE):
-            line_no = code.count("\n", 0, match.start()) + 1
-            evidence = lines[line_no - 1].strip() if 0 < line_no <= len(lines) else match.group(0)
+            line_no = code.count("\\n", 0, match.start()) + 1
+            evidence = lines[line_no - 1].strip() if 0 < line_no <= len(lines) else match.group(0).strip()
             findings.append(Finding(severity, category, title, line_no, evidence, explanation,
                                     recommendation, fix, confidence))
-    dedup = {(f.line, f.title): f for f in findings}
-    ordered = sorted(dedup.values(), key=lambda f: ({"High": 0, "Medium": 1, "Low": 2}.get(f.severity, 3), f.line))
+    dedup = {}
+    for finding in findings:
+        dedup.setdefault((finding.line, finding.title), finding)
+    ordered = sorted(dedup.values(), key=lambda f: (SEVERITY_ORDER.get(f.severity, 3), f.line, f.title))
     return ordered, notes
 
 with st.sidebar:
     st.header("Review settings")
-    language = st.selectbox("Language", ["Python", "Java (planned)"])
+    language = st.selectbox("Language", ["Python", "Java (not implemented)"])
     context = st.text_area("Change / module context", "Database query helper used by a web API", height=110)
-    st.info("Current stage: local pattern rules. No external LLM, GitHub integration, full static analyzer, or sandboxed test execution is connected.")
+    st.info("Local pattern rules only. No external LLM, full static-analysis engine, GitHub integration, or sandboxed validation.")
 
 st.subheader("1. Input: code + context")
 code = st.text_area("Paste code to review", DEFAULT_CODE, height=270)
@@ -128,7 +137,7 @@ if "findings" in st.session_state:
     c1, c2, c3 = st.columns(3)
     c1.metric("Pattern matches", len(fs))
     c2.metric("High severity", sum(f.severity == "High" for f in fs))
-    c3.metric("Requires human verification", len(fs))
+    c3.metric("Needs human verification", len(fs))
     st.markdown("**Context reminders**")
     for note in notes:
         st.write("• " + note)
@@ -143,30 +152,33 @@ if "findings" in st.session_state:
             st.write("**Recommendation:** " + f.recommendation)
             st.write("**Illustrative fix idea (not an automatic patch):**")
             st.code(f.illustrative_fix, language="python")
-            st.caption("Verify the full function and run tests before applying any change.")
+            st.caption("Review surrounding code and run tests before applying changes.")
     report = {
         "project": PROJECT_TITLE,
-        "prototype_stage": "Phase 0 — rule-based proof of concept",
+        "prototype_stage": "Rule-based prototype",
         "language": st.session_state["language"],
         "context": st.session_state["context"],
         "findings": [asdict(f) for f in fs],
         "context_notes": notes,
         "limitations": [
-            "Pattern-based checks only; no semantic LLM review.",
-            "Context currently produces review reminders rather than deep context reasoning.",
+            "Pattern-based checks can produce false positives and false negatives.",
+            "Context reminders are keyword-based rather than semantic reasoning.",
             "Suggested fixes are illustrative, not automatically applied or tested.",
-            "No Java, GitHub pull-request integration, or sandboxed validation yet."
+            "No Java analysis, external LLM, GitHub integration, or sandboxed validation is connected."
         ]
     }
-    st.download_button("Download JSON review report", json.dumps(report, indent=2), "code_review_report.json", "application/json")
+    st.download_button("Download JSON review report", json.dumps(report, indent=2, ensure_ascii=False),
+                       "code_review_report.json", "application/json")
 
 st.divider()
-st.subheader("How this prototype grows into the research system")
+st.subheader("Research roadmap")
 st.markdown("""
-**Phase 0 (this demo):** show code/context input, evidence-linked findings, and suggested next steps.  
-**Phase 1:** establish literature-backed requirements, dataset, baseline systems, and evaluation protocol.  
-**Phase 2:** connect a real static analyzer and a context-aware LLM; normalize findings into one schema.  
-**Phase 3 (proposed research contribution):** validate each finding against exact source evidence, deduplicate conflicts, and abstain when support is weak.  
-**Phase 4:** generate candidate patches and validate them in an isolated environment using tests, lint, and security checks.  
-**Phase 5:** integrate with GitHub pull requests and evaluate against baselines using precision, recall, F1, unsupported-finding rate, localization accuracy, patch success, latency, and cost.
+- **Phase 0:** transparent rules, evidence-linked findings, and JSON export.
+- **Phase 1:** define research questions, dataset, baselines, metrics, and test protocol.
+- **Phase 2:** integrate a real static analyzer and context-aware LLM.
+- **Phase 3 (proposed contribution):** validate findings against source evidence, deduplicate conflicts, and abstain when support is weak.
+- **Phase 4:** validate candidate patches in a disposable environment.
+- **Phase 5:** integrate with GitHub and evaluate against baselines.
+
+Do not describe planned components as implemented or report results before running experiments.
 """)
