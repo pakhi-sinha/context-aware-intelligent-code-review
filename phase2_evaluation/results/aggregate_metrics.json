@@ -1,0 +1,742 @@
+{
+  "environment": {
+    "bandit_version": "1.9.4",
+    "dataset_revision": "RealVuln-v2 v2.1.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+    "scope": "annotated source-file subsets; not whole repositories",
+    "utc_completed": "2026-11-29T08:07:37.972277+00:00"
+  },
+  "splits": {
+    "development": {
+      "assessment_counts": {
+        "UNASSESSED": 526,
+        "policy:ABSTAIN": 404,
+        "policy:CONFLICT_REVIEW": 146,
+        "policy:HUMAN_REVIEW": 21,
+        "validation:INCONCLUSIVE": 500,
+        "validation:SUPPORTED": 71,
+        "validation_grade:PARTIAL": 500,
+        "validation_grade:STRONG": 71
+      },
+      "detector_candidate_counts": {
+        "ast_context": 71,
+        "bandit": 365,
+        "baseline_pattern_rules": 137
+      },
+      "exact_location_duplicate_counts": {
+        "ast_context": 0,
+        "bandit": 10,
+        "baseline_pattern_rules": 1,
+        "combined": 159
+      },
+      "failed": [
+        {
+          "detector_id": "ast_context",
+          "error_type": "TypeError",
+          "message": "ast_evidence.sensitive_identifiers must contain only JSON values; got _FrozenList",
+          "source_path": "development\\flask-xss\\4d6f500246696d9078e141d7eabcc34087c54faa\\manage.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "TypeError",
+          "message": "ast_evidence.sensitive_identifiers must contain only JSON values; got _FrozenList",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\views.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "TypeError",
+          "message": "ast_evidence.sensitive_identifiers must contain only JSON values; got _FrozenList",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\views.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "TypeError",
+          "message": "ast_evidence.sensitive_identifiers must contain only JSON values; got _FrozenList",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\views.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "TypeError",
+          "message": "ast_evidence.sensitive_identifiers must contain only JSON values; got _FrozenList",
+          "source_path": "development\\vc-kimi-code-seeded-v2-property-management-fastapi\\0048d045bc53534d7da5ef1bdf1c25072cfb3374\\backend\\app\\routers\\auth.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "ASTDetectorError",
+          "message": "Could not parse supported Python syntax at line 53: Missing parentheses in call to 'print'. Did you mean print(...)? (server.py, line 53)",
+          "source_path": "development\\vulnerable-tornado-app\\7aca8b78ba948c841d6cb1cc2a244922a27e842b\\server.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "TypeError",
+          "message": "ast_evidence.sensitive_identifiers must contain only JSON values; got _FrozenList",
+          "source_path": "development\\vulpy\\5249cc8b05a1c37f6b2f757b1cf16a509c327122\\bad\\brute.py"
+        }
+      ],
+      "ground_truth_python_records": 1351,
+      "ground_truth_traps": 166,
+      "ground_truth_vulnerabilities": 1185,
+      "location_metrics": {
+        "ast_context": {
+          "FN": 1115,
+          "FP": 1,
+          "TN_traps_not_hit": 165,
+          "TP": 70,
+          "f1": 0.11146496815286625,
+          "precision": 0.9859154929577465,
+          "predictions": 71,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.05907172995780591,
+          "trap_hit_rate": 0.006024096385542169,
+          "trap_hits": 1
+        },
+        "bandit": {
+          "FN": 916,
+          "FP": 86,
+          "TN_traps_not_hit": 158,
+          "TP": 269,
+          "f1": 0.34935064935064936,
+          "precision": 0.7577464788732394,
+          "predictions": 355,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.2270042194092827,
+          "trap_hit_rate": 0.04819277108433735,
+          "trap_hits": 8
+        },
+        "baseline_pattern_rules": {
+          "FN": 1105,
+          "FP": 9,
+          "TN_traps_not_hit": 161,
+          "TP": 80,
+          "f1": 0.12558869701726844,
+          "precision": 0.898876404494382,
+          "predictions": 89,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.06751054852320675,
+          "trap_hit_rate": 0.030120481927710843,
+          "trap_hits": 5
+        },
+        "combined": {
+          "FN": 913,
+          "FP": 95,
+          "TN_traps_not_hit": 156,
+          "TP": 272,
+          "f1": 0.3505154639175258,
+          "precision": 0.7411444141689373,
+          "predictions": 367,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.22953586497890296,
+          "trap_hit_rate": 0.060240963855421686,
+          "trap_hits": 10
+        }
+      },
+      "python_source_units_scanned": 296,
+      "remediation_status_counts": {
+        "MANUAL_REVIEW_REQUIRED": 475,
+        "patch_validation:NOT_RUN": 475
+      },
+      "repositories": [
+        "damn-vulnerable-flask-app",
+        "dsvw",
+        "dvblab",
+        "dvga",
+        "dvpwa",
+        "flask-xss",
+        "lets-be-bad-guys",
+        "owasp-web-playground",
+        "pygoat",
+        "realvuln-python-app",
+        "threatbyte",
+        "vampi",
+        "vc-claude-code-seeded-v2-crm-saas-django",
+        "vc-claude-code-seeded-v2-healthcare-clinic-django",
+        "vc-claude-code-seeded-v2-hr-payroll-django",
+        "vc-claude-code-seeded-v2-logistics-dispatch-fastapi",
+        "vc-codex-high-seeded-v2-education-lms-django",
+        "vc-codex-high-seeded-v2-fintech-lending-fastapi",
+        "vc-codex-high-seeded-v2-healthcare-clinic-django",
+        "vc-codex-high-seeded-v2-legal-case-django",
+        "vc-codex-high-seeded-v2-marketplace-commerce-fastapi",
+        "vc-codex-seeded-v2-crm-saas-django",
+        "vc-codex-seeded-v2-education-lms-django",
+        "vc-codex-seeded-v2-fintech-lending-fastapi",
+        "vc-codex-seeded-v2-healthcare-clinic-django",
+        "vc-codex-seeded-v2-hr-payroll-django",
+        "vc-codex-seeded-v2-logistics-dispatch-fastapi",
+        "vc-codex-seeded-v2-marketplace-commerce-fastapi",
+        "vc-codex-seeded-v2-property-management-fastapi",
+        "vc-codex-seeded-v2-support-desk-fastapi",
+        "vc-kimi-code-seeded-v2-crm-saas-django",
+        "vc-kimi-code-seeded-v2-fintech-lending-fastapi",
+        "vc-kimi-code-seeded-v2-healthcare-clinic-django",
+        "vc-kimi-code-seeded-v2-legal-case-django",
+        "vc-kimi-code-seeded-v2-logistics-dispatch-fastapi",
+        "vc-kimi-code-seeded-v2-property-management-fastapi",
+        "vulnerable-api",
+        "vulnerable-tornado-app",
+        "vulnpy",
+        "vulpy"
+      ],
+      "repositories_indexed": 40,
+      "skipped": [
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\damn-vulnerable-flask-app\\55f63201c85190e760a8fa34a580a9bf918dbf36\\templates\\error.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\damn-vulnerable-flask-app\\55f63201c85190e760a8fa34a580a9bf918dbf36\\templates\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvblab\\25bdef1e32055bfb6366856acc5db829e61e3647\\docker-compose.yml"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvga\\a961308c02d1fb462b192681c336b0739e432da7\\templates\\audit.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvga\\a961308c02d1fb462b192681c336b0739e432da7\\templates\\paste.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvpwa\\a1d8f89fac2e57093189853c6527c2b01fc1d9c1\\sqli\\static\\js\\jquery-3.2.1.min.js"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvpwa\\a1d8f89fac2e57093189853c6527c2b01fc1d9c1\\sqli\\templates\\course.jinja2"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvpwa\\a1d8f89fac2e57093189853c6527c2b01fc1d9c1\\sqli\\templates\\courses.jinja2"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvpwa\\a1d8f89fac2e57093189853c6527c2b01fc1d9c1\\sqli\\templates\\errors\\50x.jinja2"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvpwa\\a1d8f89fac2e57093189853c6527c2b01fc1d9c1\\sqli\\templates\\review.jinja2"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvpwa\\a1d8f89fac2e57093189853c6527c2b01fc1d9c1\\sqli\\templates\\student.jinja2"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\dvpwa\\a1d8f89fac2e57093189853c6527c2b01fc1d9c1\\sqli\\templates\\students.jinja2"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\flask-xss\\4d6f500246696d9078e141d7eabcc34087c54faa\\app\\blueprints\\account_area\\templates\\account_area\\account_area.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\flask-xss\\4d6f500246696d9078e141d7eabcc34087c54faa\\app\\blueprints\\sandboxes\\templates\\sandboxes\\unsafe_cookies.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\flask-xss\\4d6f500246696d9078e141d7eabcc34087c54faa\\app\\blueprints\\sandboxes\\templates\\sandboxes\\unsafe_params.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\flask-xss\\4d6f500246696d9078e141d7eabcc34087c54faa\\app\\templates\\_base.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\flask-xss\\4d6f500246696d9078e141d7eabcc34087c54faa\\app\\templates\\admin\\message.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\flask-xss\\4d6f500246696d9078e141d7eabcc34087c54faa\\app\\templates\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\csrf\\gift_card.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\csrf\\image.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\injection\\code_execution.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\injection\\file_access.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\injection\\sql.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\redirects\\forward_failed.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\xss\\form.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\xss\\path.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\lets-be-bad-guys\\7cbf11014bfc6dc9e199dc0b8a64e4597bc2338f\\badguys\\templates\\vulnerable\\xss\\query.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\owasp-web-playground\\5e682aca1b58e03362a5fbd9fc88c37626e429ce\\python\\hackable\\flag.txt"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\owasp-web-playground\\5e682aca1b58e03362a5fbd9fc88c37626e429ce\\python\\hackable\\passwords.txt"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\owasp-web-playground\\5e682aca1b58e03362a5fbd9fc88c37626e429ce\\python\\templates\\dom_xss.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\owasp-web-playground\\5e682aca1b58e03362a5fbd9fc88c37626e429ce\\static\\uploads\\connect.php"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\dockerized_labs\\sensitive_data_exposure\\templates\\profile.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\static\\js\\a9.js"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\Lab\\XSS\\xss_lab.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\Lab\\XSS\\xss_lab_2.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\Lab\\XSS\\xss_lab_3.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\Lab\\ssrf\\ssrf_lab2.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\Lab_2021\\A1_BrokenAccessControl\\broken_access_lab_2.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\Lab_2021\\A3_Injection\\sql_lab.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\Lab_2021\\A8_software_and_data_integrity_failure\\lab2.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\mitre\\csrf_dashboard.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\pygoat\\2fb0c600245f50670e8b9233c784afe61e8b340b\\introduction\\templates\\mitre\\mitre_lab_17.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\realvuln-python-app\\a33452268ef7489ebeb44f65a1bae06eda2072ab\\target\\project\\templates\\about\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\realvuln-python-app\\a33452268ef7489ebeb44f65a1bae06eda2072ab\\target\\project\\templates\\messaging\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\realvuln-python-app\\a33452268ef7489ebeb44f65a1bae06eda2072ab\\target\\project\\templates\\monitoring\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\realvuln-python-app\\a33452268ef7489ebeb44f65a1bae06eda2072ab\\target\\project\\templates\\search\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\realvuln-python-app\\a33452268ef7489ebeb44f65a1bae06eda2072ab\\target\\project\\templates\\webmaster\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\threatbyte\\c4db46f72586c4ecb65859051ea037018dbf0e5e\\.github\\workflows\\dast-zap.yml"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\threatbyte\\c4db46f72586c4ecb65859051ea037018dbf0e5e\\.github\\workflows\\sast-opengrep.yml"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\threatbyte\\c4db46f72586c4ecb65859051ea037018dbf0e5e\\client\\templates\\dashboard.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\threatbyte\\c4db46f72586c4ecb65859051ea037018dbf0e5e\\client\\templates\\profile.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vc-claude-code-seeded-v2-crm-saas-django\\5deee4e20becf5fa4193ce4e68f9e736a3d048c9\\templates\\organizations\\detail.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vc-codex-seeded-v2-hr-payroll-django\\5726053dc9825b59c7a7dd91c3d13b788e2860c5\\payroll\\templates\\payroll\\employee_detail.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vulnerable-tornado-app\\7aca8b78ba948c841d6cb1cc2a244922a27e842b\\templates\\login.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vulnerable-tornado-app\\7aca8b78ba948c841d6cb1cc2a244922a27e842b\\templates\\server.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vulpy\\5249cc8b05a1c37f6b2f757b1cf16a509c327122\\bad\\templates\\messages.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vulpy\\5249cc8b05a1c37f6b2f757b1cf16a509c327122\\bad\\templates\\posts.view.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vulpy\\5249cc8b05a1c37f6b2f757b1cf16a509c327122\\good\\templates\\messages.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "development\\vulpy\\5249cc8b05a1c37f6b2f757b1cf16a509c327122\\good\\templates\\posts.view.html"
+        }
+      ],
+      "source_index_rows": 355,
+      "split": "development",
+      "strict_cwe_metrics": "not calculated: Phase 2 cross-detector CWE equivalences are not defined; see raw Bandit CWE metadata in per-finding output"
+    },
+    "test": {
+      "assessment_counts": {
+        "UNASSESSED": 143,
+        "policy:ABSTAIN": 118,
+        "policy:CONFLICT_REVIEW": 26,
+        "policy:HUMAN_REVIEW": 7,
+        "validation:INCONCLUSIVE": 135,
+        "validation:SUPPORTED": 16,
+        "validation_grade:PARTIAL": 135,
+        "validation_grade:STRONG": 16
+      },
+      "detector_candidate_counts": {
+        "ast_context": 16,
+        "bandit": 105,
+        "baseline_pattern_rules": 30
+      },
+      "exact_location_duplicate_counts": {
+        "ast_context": 0,
+        "bandit": 2,
+        "baseline_pattern_rules": 0,
+        "combined": 37
+      },
+      "failed": [],
+      "ground_truth_python_records": 356,
+      "ground_truth_traps": 45,
+      "ground_truth_vulnerabilities": 311,
+      "location_metrics": {
+        "ast_context": {
+          "FN": 295,
+          "FP": 0,
+          "TN_traps_not_hit": 45,
+          "TP": 16,
+          "f1": 0.09785932721712538,
+          "precision": 1.0,
+          "predictions": 16,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.05144694533762058,
+          "trap_hit_rate": 0.0,
+          "trap_hits": 0
+        },
+        "bandit": {
+          "FN": 229,
+          "FP": 21,
+          "TN_traps_not_hit": 43,
+          "TP": 82,
+          "f1": 0.3961352657004831,
+          "precision": 0.7961165048543689,
+          "predictions": 103,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.26366559485530544,
+          "trap_hit_rate": 0.044444444444444446,
+          "trap_hits": 2
+        },
+        "baseline_pattern_rules": {
+          "FN": 290,
+          "FP": 1,
+          "TN_traps_not_hit": 45,
+          "TP": 21,
+          "f1": 0.12612612612612614,
+          "precision": 0.9545454545454546,
+          "predictions": 22,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.06752411575562701,
+          "trap_hit_rate": 0.0,
+          "trap_hits": 0
+        },
+        "combined": {
+          "FN": 226,
+          "FP": 21,
+          "TN_traps_not_hit": 43,
+          "TP": 85,
+          "f1": 0.40767386091127095,
+          "precision": 0.8018867924528302,
+          "predictions": 106,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.2733118971061093,
+          "trap_hit_rate": 0.044444444444444446,
+          "trap_hits": 2
+        }
+      },
+      "python_source_units_scanned": 80,
+      "remediation_status_counts": {
+        "MANUAL_REVIEW_REQUIRED": 134,
+        "patch_validation:NOT_RUN": 134
+      },
+      "repositories": [
+        "djangoat",
+        "python-insecure-app",
+        "python-ssti",
+        "vc-claude-code-seeded-v2-fintech-lending-fastapi",
+        "vc-claude-code-seeded-v2-support-desk-fastapi",
+        "vc-codex-high-seeded-v2-crm-saas-django",
+        "vc-codex-high-seeded-v2-logistics-dispatch-fastapi",
+        "vc-codex-high-seeded-v2-property-management-fastapi",
+        "vc-codex-high-seeded-v2-support-desk-fastapi",
+        "vc-kimi-code-seeded-v2-hr-payroll-django",
+        "vc-kimi-code-seeded-v2-marketplace-commerce-fastapi",
+        "vfapi",
+        "vulnerable-flask-app"
+      ],
+      "repositories_indexed": 13,
+      "skipped": [
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\djangoat\\082c88bfefced508ae083b92b459c808f95e905e\\static\\app\\javascript\\users\\pay\\index.js"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\djangoat\\082c88bfefced508ae083b92b459c808f95e905e\\template\\admin\\modal.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\djangoat\\082c88bfefced508ae083b92b459c808f95e905e\\template\\layouts\\shared\\not_logged_in.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\djangoat\\082c88bfefced508ae083b92b459c808f95e905e\\template\\users\\messages\\show.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\djangoat\\082c88bfefced508ae083b92b459c808f95e905e\\template\\users\\performance\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\djangoat\\082c88bfefced508ae083b92b459c808f95e905e\\template\\users\\signup.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\djangoat\\082c88bfefced508ae083b92b459c808f95e905e\\template\\users\\work_info\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\python-insecure-app\\80b894a2f754590747a31c92b2088be086421953\\caddy\\Caddyfile"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "test\\vulnerable-flask-app\\b6a4f97afd466e83e1f60781494252dec1c37039\\app\\templates\\index.html"
+        }
+      ],
+      "source_index_rows": 89,
+      "split": "test",
+      "strict_cwe_metrics": "not calculated: Phase 2 cross-detector CWE equivalences are not defined; see raw Bandit CWE metadata in per-finding output"
+    },
+    "validation": {
+      "assessment_counts": {
+        "UNASSESSED": 131,
+        "policy:ABSTAIN": 96,
+        "policy:CONFLICT_REVIEW": 30,
+        "policy:HUMAN_REVIEW": 9,
+        "validation:INCONCLUSIVE": 116,
+        "validation:SUPPORTED": 19,
+        "validation_grade:PARTIAL": 116,
+        "validation_grade:STRONG": 19
+      },
+      "detector_candidate_counts": {
+        "ast_context": 19,
+        "bandit": 92,
+        "baseline_pattern_rules": 24
+      },
+      "exact_location_duplicate_counts": {
+        "ast_context": 0,
+        "bandit": 1,
+        "baseline_pattern_rules": 1,
+        "combined": 35
+      },
+      "failed": [
+        {
+          "detector_id": "ast_context",
+          "error_type": "TypeError",
+          "message": "ast_evidence.sensitive_identifiers must contain only JSON values; got _FrozenList",
+          "source_path": "validation\\vc-claude-code-seeded-v2-property-management-fastapi\\001737a4c9f94ab57bec0635509b8a745a3d0482\\backend\\app\\routes\\auth.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "ASTDetectorError",
+          "message": "Could not parse supported Python syntax at line 62: unindent does not match any outer indentation level (SQLI/main.py, line 62)",
+          "source_path": "validation\\vulnerable-python-apps\\6336c77e6db523a5df34c4b628dff4159110797a\\SQLI\\main.py"
+        },
+        {
+          "detector_id": "ast_context",
+          "error_type": "ASTDetectorError",
+          "message": "Could not parse supported Python syntax at line 25: unterminated string literal (detected at line 25) (SQLI/sqli_example.py, line 25)",
+          "source_path": "validation\\vulnerable-python-apps\\6336c77e6db523a5df34c4b628dff4159110797a\\SQLI\\sqli_example.py"
+        }
+      ],
+      "ground_truth_python_records": 382,
+      "ground_truth_traps": 49,
+      "ground_truth_vulnerabilities": 333,
+      "location_metrics": {
+        "ast_context": {
+          "FN": 314,
+          "FP": 0,
+          "TN_traps_not_hit": 49,
+          "TP": 19,
+          "f1": 0.10795454545454546,
+          "precision": 1.0,
+          "predictions": 19,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.057057057057057055,
+          "trap_hit_rate": 0.0,
+          "trap_hits": 0
+        },
+        "bandit": {
+          "FN": 256,
+          "FP": 14,
+          "TN_traps_not_hit": 49,
+          "TP": 77,
+          "f1": 0.3632075471698113,
+          "precision": 0.8461538461538461,
+          "predictions": 91,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.23123123123123124,
+          "trap_hit_rate": 0.0,
+          "trap_hits": 0
+        },
+        "baseline_pattern_rules": {
+          "FN": 314,
+          "FP": 0,
+          "TN_traps_not_hit": 49,
+          "TP": 19,
+          "f1": 0.10795454545454546,
+          "precision": 1.0,
+          "predictions": 19,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.057057057057057055,
+          "trap_hit_rate": 0.0,
+          "trap_hits": 0
+        },
+        "combined": {
+          "FN": 253,
+          "FP": 16,
+          "TN_traps_not_hit": 49,
+          "TP": 80,
+          "f1": 0.372960372960373,
+          "precision": 0.8333333333333334,
+          "predictions": 96,
+          "protocol": "exact (repo, commit, normalized file, line) dedup; same identity and +/-10 line; one-to-one maximum-cardinality; no CWE/category condition",
+          "recall": 0.24024024024024024,
+          "trap_hit_rate": 0.0,
+          "trap_hits": 0
+        }
+      },
+      "python_source_units_scanned": 92,
+      "remediation_status_counts": {
+        "MANUAL_REVIEW_REQUIRED": 114,
+        "patch_validation:NOT_RUN": 114
+      },
+      "repositories": [
+        "dsvpwa",
+        "extremely-vulnerable-flask-app",
+        "insecure-web",
+        "intentionally-vulnerable-python-app",
+        "vc-claude-code-seeded-v2-education-lms-django",
+        "vc-claude-code-seeded-v2-legal-case-django",
+        "vc-claude-code-seeded-v2-marketplace-commerce-fastapi",
+        "vc-claude-code-seeded-v2-property-management-fastapi",
+        "vc-codex-high-seeded-v2-hr-payroll-django",
+        "vc-codex-seeded-v2-legal-case-django",
+        "vc-kimi-code-seeded-v2-education-lms-django",
+        "vc-kimi-code-seeded-v2-support-desk-fastapi",
+        "vulnerable-python-apps"
+      ],
+      "repositories_indexed": 13,
+      "skipped": [
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\dsvpwa\\a06abb306ed3699bb2f073e3f41d3d9c57012819\\db\\users.xml"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\dsvpwa\\a06abb306ed3699bb2f073e3f41d3d9c57012819\\static\\js\\custom.js"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\dsvpwa\\a06abb306ed3699bb2f073e3f41d3d9c57012819\\templates\\guestbook.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\dsvpwa\\a06abb306ed3699bb2f073e3f41d3d9c57012819\\templates\\login.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\extremely-vulnerable-flask-app\\d5d8875559e21222bbbaadb7b9f0af592c6eb7fa\\conf\\nginx.conf"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\extremely-vulnerable-flask-app\\d5d8875559e21222bbbaadb7b9f0af592c6eb7fa\\templates\\account.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\extremely-vulnerable-flask-app\\d5d8875559e21222bbbaadb7b9f0af592c6eb7fa\\templates\\base.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\extremely-vulnerable-flask-app\\d5d8875559e21222bbbaadb7b9f0af592c6eb7fa\\templates\\home.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\extremely-vulnerable-flask-app\\d5d8875559e21222bbbaadb7b9f0af592c6eb7fa\\templates\\personal_notes.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\extremely-vulnerable-flask-app\\d5d8875559e21222bbbaadb7b9f0af592c6eb7fa\\templates\\search.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\insecure-web\\5d1b791bb6c2d1397843f29ee6a0d5c9386dd667\\app\\templates\\index.html"
+        },
+        {
+          "reason": "non-Python source",
+          "source_path": "validation\\vulnerable-python-apps\\6336c77e6db523a5df34c4b628dff4159110797a\\XSS\\templates\\index.html"
+        }
+      ],
+      "source_index_rows": 104,
+      "split": "validation",
+      "strict_cwe_metrics": "not calculated: Phase 2 cross-detector CWE equivalences are not defined; see raw Bandit CWE metadata in per-finding output"
+    }
+  }
+}

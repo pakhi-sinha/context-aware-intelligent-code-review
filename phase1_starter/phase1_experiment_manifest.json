@@ -1,0 +1,185 @@
+{
+  "project": "Context-Aware Intelligent Code Review, Security Analysis and Automated Fix System",
+  "phase": 1,
+  "status": "research_preparation_and_baselines_complete_pending_local_freeze_check",
+  "dataset": {
+    "dataset_id": "Kolega-Dev/RealVuln-v2",
+    "revision": "v2.1.0",
+    "seed": 20261126,
+    "split_method": "repository-level, stratified by authorship, 60/20/20",
+    "repositories": 66,
+    "finding_records": 2182,
+    "source_file_references": 548,
+    "source_downloaded": 548,
+    "source_missing_or_failed": 0,
+    "splits": {
+      "development": {"repositories": 40, "records": 1421, "vulnerable": 1239, "false_positive_traps": 182},
+      "validation": {"repositories": 13, "records": 395, "vulnerable": 344, "false_positive_traps": 51},
+      "test": {"repositories": 13, "records": 366, "vulnerable": 319, "false_positive_traps": 47}
+    }
+  },
+  "source_integrity": {
+    "records_checked": 2182,
+    "unique_source_files_readable": 548,
+    "valid_line_ranges": 2182,
+    "out_of_range": 0,
+    "invalid_metadata": 0,
+    "missing_index_entries": 0,
+    "missing_source_files": 0,
+    "scope_note": "Checks retrieval and recorded line bounds, not vulnerability truth or annotation completeness."
+  },
+  "environment": {
+    "python": "3.14.6",
+    "bandit": "1.9.4"
+  },
+  "python_development_scope": {
+    "ground_truth_records": 1351,
+    "vulnerable": 1185,
+    "false_positive_traps": 166,
+    "custom_analyzer_source_files": 296
+  },
+  "native_baselines": {
+    "bandit_strict_cwe": {
+      "raw_predictions": 365,
+      "tp": 163,
+      "fp": 202,
+      "fn": 1022,
+      "tn_or_traps_not_flagged": 164,
+      "precision": 0.4465753425,
+      "recall": 0.1375527426,
+      "f1": 0.2103225806,
+      "f2": 0.1596474045,
+      "f3": 0.1477787851,
+      "audit_status_counts": {
+        "TP": 163,
+        "UNMATCHED_FP": 44,
+        "CWE_MISMATCH_FP": 133,
+        "DUPLICATE_MATCH_FP": 23,
+        "FP_TRAP": 2
+      },
+      "python2_parse_errors": 1
+    },
+    "custom_category_crosswalk": {
+      "raw_security_predictions": 90,
+      "non_security_reliability_advisories_excluded": 47,
+      "tp": 80,
+      "fp": 10,
+      "fn": 1105,
+      "tn_or_traps_not_flagged": 164,
+      "precision": 0.8888888889,
+      "recall": 0.0675105485,
+      "f1": 0.1254901961,
+      "f2": 0.0828157350,
+      "benchmark_fp_over_fp_plus_tn": 0.0574712644,
+      "trap_hit_rate": 0.0120481928,
+      "audit_status_counts": {
+        "TP": 80,
+        "DUPLICATE_MATCH_FP": 2,
+        "CATEGORY_MISMATCH_FP": 3,
+        "FP_TRAP": 2,
+        "UNMATCHED_FP": 3
+      },
+      "category_crosswalk_is_study_defined": true
+    }
+  },
+  "uniform_exact_location_deduplicated_comparison": {
+    "protocol": "Same repo_id, commit_sha and file; line within +/-10; no CWE/category condition; one-to-one maximum-cardinality match; exact duplicate locations collapsed per system.",
+    "bandit": {
+      "raw_predictions": 365,
+      "duplicates_collapsed": 10,
+      "unique_predictions": 355,
+      "tp": 269,
+      "fp": 86,
+      "fn": 916,
+      "tn_or_traps_not_flagged": 158,
+      "precision": 0.7577,
+      "recall": 0.2270,
+      "f1": 0.3494,
+      "f2": 0.2640,
+      "f3": 0.2441,
+      "trap_hits": 8,
+      "trap_hit_rate": 0.0482
+    },
+    "custom_analyzer": {
+      "raw_predictions": 90,
+      "duplicates_collapsed": 1,
+      "unique_predictions": 89,
+      "tp": 80,
+      "fp": 9,
+      "fn": 1105,
+      "tn_or_traps_not_flagged": 161,
+      "precision": 0.8989,
+      "recall": 0.0675,
+      "f1": 0.1256,
+      "f2": 0.0828,
+      "f3": 0.0744,
+      "trap_hits": 5,
+      "trap_hit_rate": 0.0301
+    },
+    "combined_exact_location_union": {
+      "unique_predictions": 365,
+      "tp": 272,
+      "fp": 93,
+      "fn": 913,
+      "tn_or_traps_not_flagged": 156,
+      "precision": 0.7452,
+      "recall": 0.2295,
+      "f1": 0.3510,
+      "f2": 0.2664,
+      "f3": 0.2466,
+      "trap_hits": 10,
+      "trap_hit_rate": 0.0602
+    },
+    "custom_unique_locations": 89,
+    "shared_bandit_custom_locations": 79,
+    "custom_only_locations": 10,
+    "note": "Localization-only results; not semantic vulnerability classification."
+  },
+  "evidence_validation": {
+    "original_predictions_reviewed": 90,
+    "status_counts": {
+      "NEEDS_MANUAL_REVIEW": 60,
+      "REJECT_COMMENT_ONLY": 2,
+      "REJECT_NO_SENSITIVE_VARIABLE": 2,
+      "SUPPORTED_BUILTIN_EVAL": 18,
+      "SUPPORTED_PIL_IMAGEMATH_EVAL": 1,
+      "SUPPORTED_SENSITIVE_VALUE_OUTPUT": 5,
+      "SUPPORTED_SHELL_CALL": 2
+    },
+    "ast_candidates": 9,
+    "ast_candidate_rule_counts": {
+      "AST_PIL_IMAGEMATH_EVAL_REQUEST_INPUT": 1,
+      "AST_SENSITIVE_VALUE_OUTPUT": 6,
+      "AST_SUBPROCESS_SHELL_TRUE_REQUEST_INPUT": 2
+    },
+    "ast_parse_errors": 1,
+    "unlabelled_manual_review_candidate": {
+      "repo_id": "pygoat",
+      "file": "introduction/views.py",
+      "line": 314,
+      "reason": "Request-derived password printed; no ground-truth annotation within +/-10 lines.",
+      "scoring": "Excluded from TP/FP; not added to benchmark labels."
+    },
+    "limitations": [
+      "Tokenize and AST triage is not proof of exploitability.",
+      "Request-input propagation is limited and intraprocedural.",
+      "Aliases, interprocedural flows, sanitizers, and framework semantics are not comprehensively modeled.",
+      "Log access, retention, attacker reachability, and runtime dependencies are not fully established.",
+      "One Python 2 source file could not be parsed by the Python 3 tooling."
+    ]
+  },
+  "held_out_policy": {
+    "validation_labels_used_for_tuning": false,
+    "test_labels_used_for_tuning": false,
+    "test_split_reserved_for_final_evaluation": true,
+    "ground_truth_descriptions_must_not_be_disclosed_to_systems_under_evaluation": true
+  },
+  "scope_limitations": [
+    "Only annotated source-file references were downloaded and scanned, not complete repository checkouts.",
+    "Ground-truth annotations may not cover every real issue in each file.",
+    "Bandit strict-CWE and custom category-crosswalk native scores use different matching semantics and are not direct head-to-head scores.",
+    "Common location-only comparison does not assess vulnerability-type/CWE correctness.",
+    "The combined union is not semantic deduplication or evidence conflict resolution."
+  ],
+  "original_analyzer_preservation": "Keep project-root analyzer.py unchanged as the Phase 1 custom baseline. Implement Phase 2 in separate modules/branch/worktree."
+}

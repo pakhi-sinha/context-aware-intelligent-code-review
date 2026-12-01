@@ -1,0 +1,70 @@
+# Python bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Local virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+ENV/
+
+# Test, type-checker and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local environment variables, credentials and private keys
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/secrets.toml.*
+secrets.toml
+*.pem
+*.key
+
+# Runtime logs and local PR investigation audit trail
+*.log
+/pr_investigation_audit.jsonl
+
+# Historical milestone review bundles (keep local; source and tests are authoritative)
+/phase2_milestone_2_1_*.zip
+
+# Phase 1 source snapshots: original per-repository redistribution terms have not
+# been audited. Keep the frozen corpus locally; publish its index/manifests and
+# acquisition/verification scripts, not these copied source trees or source ZIP.
+/phase1_starter/phase1_data/source_code/development/
+/phase1_starter/phase1_data/source_code/validation/
+/phase1_starter/phase1_data/source_code/test/
+/phase1_starter/phase1_data/source_test.zip
+
+# Detailed evaluation records may contain source excerpts and per-file evidence.
+# Keep aggregate metrics and reports publishable; retain detailed records locally
+# until redistribution and disclosure have been reviewed.
+/phase2_evaluation/results/*_findings.csv
+/phase2_evaluation/results/*_results.json
+/phase3_evaluation/results/*.json
+/phase3_evaluation/results/*.jsonl
+/phase3_evaluation/results/checkpoints/
+/phase3_evaluation/results/ledgers/
+
+# Obsolete phase-transition checklist and legacy test transcripts
+/MIDSEM_STEPS.txt
+/TEST_RESULTS.txt
+/VALIDATION_RESULTS.txt
+/Context_Aware_Code_Review_Phase_by_Phase_Plan.docx
+
+# Common editor and OS state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,11 @@
+# PR Investigation Demo
+
+1. Open GitHub pull request mode and enter a public PR URL. For private repositories, configure `GITHUB_TOKEN` with read-only Checks, Actions, Pull requests and Contents permissions.
+2. Enable the desired static analysis stages. CI retrieval is read-only and is pinned to the PR head SHA.
+3. Review changed-line findings, check conclusions and available failed GitHub Actions job logs. The current log parser reports observed failure/exception lines and correlates explicit `file.py:line` or `File.java:line` references to changed files. It does not infer false positives.
+4. If checks/log permissions are unavailable, the report labels that state explicitly. Demonstrate the fallback with a mocked failed test log or a PR whose Actions logs are inaccessible; the report remains partial.
+5. Expand a finding and approve candidate generation for that finding only. The UI re-fetches the exact PR head source, verifies its source hash, then runs the existing remediation-enabled analysis once. The candidate JSON/diff and digest are persisted in the `PHASE2_PR_AUDIT_PATH` JSONL ledger and shown after reruns. Rejecting records the decision without invoking remediation.
+
+Example: a PR changes `src/query.py`; its Actions job reports `FAILED test_query` and `src/query.py:42`. The report shows that exact excerpt and marks the file/line relationship as an exact textual match. A reviewer approves candidate generation for that finding, inspects the persisted diff, then separately approves validation for its exact candidate digest. Validation uses syntax and security checks plus the digest-pinned Docker sandbox. If Docker is unavailable, dynamic tests show `SKIPPED`; no host execution fallback occurs. The ledger records decisions and outcomes. No patch is applied and GitHub remains read-only.
+
+Supported CI sources: commit Check Runs summary (`checks` API), Actions workflow-run metadata (`actions/runs` filtered by head SHA), completed failed Actions jobs, and their downloadable text logs. Third-party check-provider logs, artifacts, annotations and private external CI systems are not retrieved. Log bodies are capped at 2 MiB each; unavailable, unauthorized and truncated data are reported as incomplete.

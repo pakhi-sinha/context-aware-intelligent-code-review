@@ -1,0 +1,3 @@
+﻿split,condition,predictions,TP,FP,FN,precision,recall,f1,coverage,abstention_rate,selective_precision,selective_risk,trap_hits,trap_hit_rate,candidate_locations
+development,B3,18,17,1,1168,0.9444444444444444,0.014345991561181435,0.028262676641729014,1.0,0.0,0.9444444444444444,0.05555555555555558,0,0.0,18
+development,B4,0,0,0,1185,0.0,0.0,0.0,0.0,1.0,,,0,0.0,18

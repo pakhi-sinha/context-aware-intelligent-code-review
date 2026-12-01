@@ -1,0 +1,39 @@
+{
+  "split": "development",
+  "prediction_rows_reviewed": 90,
+  "evidence_status_counts": {
+    "NEEDS_MANUAL_REVIEW": 60,
+    "REJECT_COMMENT_ONLY": 2,
+    "REJECT_NO_SENSITIVE_VARIABLE": 2,
+    "SUPPORTED_BUILTIN_EVAL": 18,
+    "SUPPORTED_PIL_IMAGEMATH_EVAL": 1,
+    "SUPPORTED_SENSITIVE_VALUE_OUTPUT": 5,
+    "SUPPORTED_SHELL_CALL": 2
+  },
+  "source_python_files_indexed": 296,
+  "source_python_files_with_ast_errors": 1,
+  "ast_parse_errors": [
+    {
+      "file": "server.py",
+      "error": "SyntaxError line 53: Missing parentheses in call to 'print'. Did you mean print(...)?"
+    }
+  ],
+  "ast_candidate_count": 9,
+  "ast_candidate_rule_counts": {
+    "AST_PIL_IMAGEMATH_EVAL_REQUEST_INPUT": 1,
+    "AST_SENSITIVE_VALUE_OUTPUT": 6,
+    "AST_SUBPROCESS_SHELL_TRUE_REQUEST_INPUT": 2
+  },
+  "method": "Python tokenize + AST + limited name-based request-input propagation",
+  "limitations": [
+    "This is triage, not proof of exploitability or a manual security audit.",
+    "Name-based taint propagation is intraprocedural and does not model aliases, interprocedural flow, sanitizers, or framework semantics comprehensively.",
+    "Pillow runtime dependency/version is not resolved by this script.",
+    "AST parse failures are retained for manual review; original source files are never modified.",
+    "Ground-truth labels/descriptions are not read by this validator."
+  ],
+  "outputs": {
+    "audit_csv": "C:\\Users\\Pakhi Sinha\\OneDrive\\Desktop\\Sem Project\\phase1_starter\\phase1_data\\custom_analyzer_evidence_validation.csv",
+    "ast_candidates_csv": "C:\\Users\\Pakhi Sinha\\OneDrive\\Desktop\\Sem Project\\phase1_starter\\phase1_data\\custom_analyzer_ast_candidates.csv"
+  }
+}

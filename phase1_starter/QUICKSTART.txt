@@ -1,0 +1,31 @@
+PHASE 1 QUICK START
+
+1. Create and activate a separate research environment (do not change the deployed app environment).
+
+   Windows PowerShell:
+     py -m venv .venv-phase1
+     .\.venv-phase1\Scripts\Activate.ps1
+     python -m pip install --upgrade pip
+     python -m pip install "datasets>=3.0,<5"
+
+   macOS/Linux:
+     python3 -m venv .venv-phase1
+     source .venv-phase1/bin/activate
+     python -m pip install --upgrade pip
+     python -m pip install "datasets>=3.0,<5"
+
+2. Place prepare_realvuln_phase1.py in your research folder and run:
+     python prepare_realvuln_phase1.py --output phase1_data
+
+3. Inspect:
+   - phase1_data/split_manifest.json
+   - phase1_data/ground_truth_manifest.csv
+   - phase1_data/development.jsonl
+   - phase1_data/validation.jsonl
+   - phase1_data/test.jsonl
+
+4. Do not send descriptions, labels, CWE labels or true line locations from the ground-truth files to the LLM under test.
+
+5. Do not run the benchmark repositories. Static tools should inspect pinned source code only. Use isolated disposable environments only if later testing candidate fixes.
+
+This script downloads dataset labels/metadata only. It does not clone source repositories or run any scanner.

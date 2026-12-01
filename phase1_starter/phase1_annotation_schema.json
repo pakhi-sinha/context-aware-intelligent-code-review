@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Context-Aware Code Review Prediction",
+  "type": "object",
+  "required": [
+    "prediction_id",
+    "system_variant",
+    "repo_id",
+    "file",
+    "cwe_candidates",
+    "severity",
+    "evidence",
+    "explanation",
+    "source_engine",
+    "abstained"
+  ],
+  "properties": {
+    "prediction_id": {"type": "string", "minLength": 1},
+    "system_variant": {"enum": ["B0", "B1", "B2", "B3", "B4"]},
+    "repo_id": {"type": "string", "minLength": 1},
+    "file": {"type": "string", "minLength": 1},
+    "start_line": {"type": ["integer", "null"], "minimum": 1},
+    "end_line": {"type": ["integer", "null"], "minimum": 1},
+    "cwe_candidates": {"type": "array", "items": {"type": "string"}},
+    "severity": {"enum": ["critical", "high", "medium", "low", "unknown"]},
+    "evidence": {"type": "string"},
+    "explanation": {"type": "string"},
+    "recommendation": {"type": ["string", "null"]},
+    "source_engine": {"enum": ["local_rules", "bandit", "llm", "hybrid"]},
+    "abstained": {"type": "boolean"},
+    "model_id": {"type": ["string", "null"]},
+    "prompt_version": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

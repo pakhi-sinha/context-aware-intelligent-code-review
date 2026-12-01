@@ -1,0 +1,12 @@
+local_rule_or_check,candidate_cwe,include_in_security_metrics,review_status,notes
+Use of eval(),CWE-95,yes,pending,Confirm exact context; eval is not automatically exploitable
+Use of exec(),CWE-94,yes,pending,Confirm exact context and whether untrusted data controls executed code
+Pickle deserialization,CWE-502,yes,pending,Untrusted deserialization context required
+Shell enabled in subprocess,CWE-78,yes,pending,shell=True alone is a risk signal; determine whether data is attacker-controlled
+Use of os.system(),CWE-78,yes,pending,shell invocation alone does not prove user-controlled command injection
+Possible SQL built with an f-string,CWE-89,yes,pending,Confirm SQL query and untrusted input flow
+Possible hard-coded secret,CWE-798,yes,pending,Distinguish real credential from placeholder/test value
+Weak hash function,CWE-328,yes,pending,Review purpose and context; weak hash is not always a vulnerability
+Bare except clause,,no,pending,Reliability/maintainability finding; do not force into security CWE score
+Possible sensitive data in logs,,pending,pending,Map only after reviewed evidence and benchmark category
+Bandit findings,,pending,pending,Create explicit test_id-to-CWE map; leave unmapped findings out of CWE-scored metric

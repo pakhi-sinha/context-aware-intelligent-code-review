@@ -1,0 +1,16 @@
+{
+  "selected_splits": [
+    "development",
+    "test",
+    "validation"
+  ],
+  "finding_records_read": 2182,
+  "unique_repository_revisions": 66,
+  "unique_source_file_references": 548,
+  "downloaded_files_this_run": 548,
+  "already_cached_files": 0,
+  "missing_or_failed_files": 0,
+  "repository_download_errors": [],
+  "source_index": "C:\\Users\\Pakhi Sinha\\OneDrive\\Desktop\\Sem Project\\phase1_starter\\phase1_data\\source_code\\source_index.csv",
+  "note": "Index intentionally excludes vulnerability labels, CWEs, severities, and descriptions."
+}

@@ -25,6 +25,7 @@ def scan_with_bandit(code: str, timeout_seconds: int = 15) -> List[Finding]:
             input=code,
             capture_output=True,
             text=True,
+            encoding="utf-8",
             timeout=timeout_seconds,
             check=False,
         )
