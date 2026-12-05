@@ -172,7 +172,7 @@ def _llm_secrets() -> dict[str, str]:
             if secrets_file.is_file():
                 with secrets_file.open("rb") as stream:
                     parsed = tomllib.load(stream)
-                for name in ("GEMINI_API_KEY", "LLM_PROVIDER", "GEMINI_MODEL",
+                for name in ("GEMINI_API_KEY", "GEMINI_MODEL", "GOOGLE_API_KEY", "GOOGLE_MODEL", "LLM_PROVIDER",
                              "OPENAI_API_KEY", "PHASE2_LLM_MODEL", "PHASE2_LLM_API_URL"):
                     value = parsed.get(name)
                     if isinstance(value, str) and value.strip():
@@ -189,13 +189,21 @@ def _llm_configuration_summary() -> dict[str, str | bool]:
     secrets = _llm_secrets()
     provider = os.getenv("LLM_PROVIDER") or secrets.get("LLM_PROVIDER") or "openai"
     provider = provider.strip().casefold()
-    if provider == "gemini":
+    if provider == "google":
+        key_names = ("GOOGLE_API_KEY", "GEMINI_API_KEY")
+        model = os.getenv("GOOGLE_MODEL") or secrets.get("GOOGLE_MODEL") or "gemma-4-26b-a4b-it"
+    elif provider == "gemini":
+        key_names = ("GEMINI_API_KEY",)
         key_name = "GEMINI_API_KEY"
         model = os.getenv("GEMINI_MODEL") or secrets.get("GEMINI_MODEL") or "gemini-3.8-flash"
     else:
+        key_names = ("OPENAI_API_KEY",)
         key_name = "OPENAI_API_KEY"
         model = os.getenv("PHASE2_LLM_MODEL") or secrets.get("PHASE2_LLM_MODEL") or "gpt-4o-mini"
-    credential_present = bool(os.getenv(key_name, "").strip() or secrets.get(key_name, "").strip())
+    credential_present = any(
+        bool(os.getenv(name, "").strip() or secrets.get(name, "").strip())
+        for name in key_names
+    )
     return {"provider": provider, "model": model, "credential_configured": credential_present}
 
 
@@ -205,7 +213,7 @@ def configured_api_key() -> bool:
 
 
 def _default_orchestrator():
-    from phase2.llm import OpenAICompatibleLLMReviewer
+    from phase2.llm import create_llm_reviewer
     from phase2.orchestrator import AnalysisOrchestrator
 
     logger = logging.getLogger("phase3_evaluation")
@@ -214,7 +222,7 @@ def _default_orchestrator():
     logger.propagate = False
     return AnalysisOrchestrator(
         logger=logger,
-        llm_reviewer=OpenAICompatibleLLMReviewer.from_configuration(
+        llm_reviewer=create_llm_reviewer(
             secrets=_llm_secrets(), transport=_EVALUATION_LLM_TRANSPORT,
         ),
     )
@@ -1074,7 +1082,10 @@ def main() -> None:
         return
     if not configured_api_key():
         provider = _llm_configuration_summary()["provider"]
-        credential_name = "GEMINI_API_KEY" if provider == "gemini" else "OPENAI_API_KEY"
+        credential_name = {
+            "google": "GOOGLE_API_KEY or GEMINI_API_KEY",
+            "gemini": "GEMINI_API_KEY",
+        }.get(provider, "OPENAI_API_KEY")
         raise SystemExit(
             f"B3/B4 evaluation requires {credential_name} in the environment or Streamlit secrets. "
             "No source was scanned and no ground-truth labels were read. Configure credentials, then rerun."

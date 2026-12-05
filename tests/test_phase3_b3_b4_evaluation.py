@@ -462,6 +462,37 @@ class EvaluationHarnessTests(unittest.TestCase):
                 "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
             )
 
+    def test_google_environment_selects_native_gemma_adapter_without_exposing_key(self):
+        from phase2.llm import GoogleNativeLLMReviewer
+
+        with patch.dict("os.environ", {
+            "LLM_PROVIDER": "google",
+            "GOOGLE_API_KEY": "synthetic-google-secret",
+            "GOOGLE_MODEL": "gemma-4-31b-it",
+        }, clear=True):
+            orchestrator = _default_orchestrator()
+            from phase3_evaluation.evaluate_b3_b4 import _llm_configuration_summary
+            summary = _llm_configuration_summary()
+        self.assertIsInstance(orchestrator.llm_reviewer, GoogleNativeLLMReviewer)
+        self.assertEqual(orchestrator.llm_reviewer.provider_id, "google_native")
+        self.assertEqual(orchestrator.llm_reviewer.model, "gemma-4-31b-it")
+        self.assertTrue(orchestrator.llm_reviewer.endpoint.endswith("/gemma-4-31b-it:generateContent"))
+        self.assertEqual(summary, {
+            "provider": "google", "model": "gemma-4-31b-it", "credential_configured": True,
+        })
+        self.assertNotIn("synthetic-google-secret", json.dumps(summary))
+
+    def test_google_preflight_supports_gemini_key_fallback(self):
+        with patch.dict("os.environ", {
+            "LLM_PROVIDER": "google", "GOOGLE_API_KEY": "", "GEMINI_API_KEY": "fallback-secret",
+        }, clear=True):
+            from phase3_evaluation.evaluate_b3_b4 import _llm_configuration_summary
+            summary = _llm_configuration_summary()
+        self.assertEqual(summary, {
+            "provider": "google", "model": "gemma-4-26b-a4b-it", "credential_configured": True,
+        })
+        self.assertNotIn("fallback-secret", json.dumps(summary))
+
     def test_gemini_preflight_reports_presence_without_key_material(self):
         with patch.dict("os.environ", {
             "LLM_PROVIDER": "gemini",

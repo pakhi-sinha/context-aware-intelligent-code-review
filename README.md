@@ -17,7 +17,7 @@ The Phase 1 benchmark focuses on Python security findings and source locations. 
 - **Evidence-aware review:** optional deterministic evidence validation, conservative finding correlation, and a policy engine that can recommend human review, abstain, or reject unsupported evidence. These stages do not confirm exploitability.
 - **Remediation proposals:** rule-specific guidance and a narrow set of Python patch proposals. Proposals are integrity-checked and remain separate from the original source. Java remediation is guidance-only.
 - **Optional isolated patch checks:** static checks are available; dynamic tests require a local Docker engine and a preloaded digest-pinned sandbox image. When the sandbox is unavailable, dynamic validation is `SKIPPED`; source is not run on the host.
-- **Optional LLM review:** OpenAI-compatible provider configuration, including Gemini. It is off by default, requires credentials, sends source/context to an external provider when enabled, and returns untrusted candidate findings for source-line checking.
+- **Optional LLM review:** OpenAI-compatible OpenAI/Gemini review and a Google-native Gemma reviewer. It is off by default, requires credentials, sends source/context to an external provider when enabled, and returns untrusted candidate findings for strict source-line checking.
 - **Read-only GitHub PR review:** retrieves PR metadata, changed Python/Java files pinned to the head commit, diffs, check summaries and accessible failed GitHub Actions logs. Findings are matched to validated changed lines. GitHub writes are not performed.
 - **Human approval workflow:** PR remediation candidates and validation actions require separate approvals recorded in a local append-only audit ledger. Candidate patches are not applied and the workflow does not post comments, commit, push or merge.
 - **Research harnesses:** Phase 1 frozen artifacts, Phase 2 subset-scoped evaluation, and a Phase 3 B3/B4 harness with source ledgers and strict checkpoint reuse.
@@ -139,6 +139,16 @@ $env:GEMINI_MODEL = "gemini-3.8-flash"
 ```
 
 The equivalent Streamlit secrets keys are `LLM_PROVIDER`, `OPENAI_API_KEY`, `PHASE2_LLM_MODEL`, `PHASE2_LLM_API_URL`, `GEMINI_API_KEY`, and `GEMINI_MODEL`. Configure only the selected provider's key. Enabling LLM review transmits submitted source and context to the configured provider; check data-handling and billing requirements first. Credentials are not shown in reports.
+
+For Google's **native** Gemma API (separate from Gemini's OpenAI-compatible endpoint), select:
+
+```powershell
+$env:LLM_PROVIDER = "google"
+$env:GOOGLE_API_KEY = "<set securely in your shell or hosting secret store>"
+$env:GOOGLE_MODEL = "gemma-4-26b-a4b-it"
+```
+
+`gemma-4-31b-it` is also supported. `GOOGLE_MODEL` defaults to `gemma-4-26b-a4b-it`. If `GOOGLE_API_KEY` is absent, the native provider accepts `GEMINI_API_KEY` as a backward-compatible credential fallback. The native request uses Google's `systemInstruction`, `contents`, and `generationConfig` fields and the `x-goog-api-key` header; the key is not part of the URL or body. Add `GOOGLE_API_KEY` and `GOOGLE_MODEL` to Streamlit secrets when using this provider.
 
 ### Optional GitHub PR mode
 

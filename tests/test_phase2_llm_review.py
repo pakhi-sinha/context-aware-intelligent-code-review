@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import json
 import logging
+import socket
+import ssl
 import unittest
 from io import BytesIO
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from phase2.llm.openai_compatible import (
     LLMReviewError,
     MissingLLMCredentials,
     OpenAICompatibleLLMReviewer,
+    _transport_failure_details,
 )
 from phase2.models import Decision, EvidenceGrade, SourceUnit
 from phase2.orchestrator import AnalysisOptions, AnalysisOrchestrator
@@ -140,6 +143,30 @@ class LLMReviewTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(LLMReviewError, "size limit"):
             too_large.review(self.source)
+
+    def test_transport_error_classification_keeps_reason_type_without_raw_details(self):
+        secret = "do-not-leak-api-key"
+        source = self.source.source
+        cases = (
+            (TimeoutError(secret + source), "timeout", "TimeoutError"),
+            (ssl.SSLError(secret + source), "SSL", "SSLError"),
+            (socket.gaierror(socket.EAI_NONAME, secret + source), "DNS", "gaierror"),
+            (ConnectionRefusedError(secret + source), "connection", "ConnectionRefusedError"),
+            (OSError(secret + source), "other", "OSError"),
+        )
+        for error, cause, reason_type in cases:
+            with self.subTest(cause=cause):
+                details = _transport_failure_details(error)
+                self.assertEqual(details["transport_cause"], cause)
+                self.assertEqual(details["reason_type"], reason_type)
+                self.assertNotIn(secret, json.dumps(details))
+                self.assertNotIn(source, json.dumps(details))
+
+        wrapped_dns = _transport_failure_details(URLError(socket.gaierror(socket.EAI_NONAME, secret + source)))
+        self.assertEqual(wrapped_dns["exception_class"], "URLError")
+        self.assertEqual(wrapped_dns["reason_type"], "gaierror")
+        self.assertEqual(wrapped_dns["transport_cause"], "DNS")
+        self.assertNotIn(secret, json.dumps(wrapped_dns))
 
     def test_missing_credentials_fail_without_network_request(self):
         reviewer = OpenAICompatibleLLMReviewer(transport=lambda *_args: self.fail("transport called"))

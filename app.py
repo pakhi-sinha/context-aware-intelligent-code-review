@@ -8,7 +8,7 @@ from bandit_runner import scan_with_bandit, BanditScannerError
 from phase2.models import SourceUnit
 from phase2.orchestrator import AnalysisOptions, AnalysisOrchestrator
 from phase2.app_input import MAX_SOURCE_BYTES, SourceInputError, prepare_source
-from phase2.llm.openai_compatible import OpenAICompatibleLLMReviewer
+from phase2.llm.factory import create_llm_reviewer
 from phase2.github import GitHubAPIError, GitHubClient, GitHubPRAnalyzer, parse_pull_request_url
 from phase2.github.investigation import (ApprovalLedger, candidate_digest,
     generate_approved_candidate, validate_approved_candidate)
@@ -34,7 +34,7 @@ def _configured_llm_reviewer():
         streamlit_secrets = st.secrets
     except Exception:
         streamlit_secrets = None
-    return OpenAICompatibleLLMReviewer.from_configuration(secrets=streamlit_secrets)
+    return create_llm_reviewer(secrets=streamlit_secrets)
 
 
 def _safe_java_stage_error(failure):
@@ -94,7 +94,7 @@ with st.sidebar:
         )
         run_llm_review = st.checkbox(
             "LLM-assisted security review (external provider)", value=False,
-            help="Sends the selected Python or Java source and review context to the configured HTTPS model endpoint. Select LLM_PROVIDER=openai or gemini and configure the corresponding API key.",
+            help="Sends the selected Python or Java source and review context to the configured HTTPS model endpoint. Select LLM_PROVIDER=openai, gemini, or google and configure the corresponding API key.",
         )
         if run_llm_review:
             st.warning("Submitted source and context will be sent to the configured model provider. Review your data-handling requirements before enabling this option.")

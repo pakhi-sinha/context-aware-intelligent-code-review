@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 from ..interfaces import Detector
 from ..llm.interface import LLMReviewer
-from ..llm.openai_compatible import OpenAICompatibleLLMReviewer
+from ..llm.factory import create_llm_reviewer
 from ..models import Finding, SourceUnit
 
 
@@ -14,7 +14,7 @@ class LLMReviewAdapter:
     detector_id = "llm_review"
 
     def __init__(self, reviewer: LLMReviewer | None = None, *, context: str = "") -> None:
-        self.reviewer = reviewer if reviewer is not None else OpenAICompatibleLLMReviewer()
+        self.reviewer = reviewer if reviewer is not None else create_llm_reviewer()
         self.context = context
 
     def detect(self, source_unit: SourceUnit) -> Sequence[Finding]:
